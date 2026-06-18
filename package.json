@@ -1,0 +1,36 @@
+{
+  "name": "simstream",
+  "version": "1.0.0",
+  "description": "SimStream - A powerful archive downloader and extractor",
+  "author": "Theka",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theka/simstream.git"
+  },
+  "keywords": [
+    "tauri",
+    "archive",
+    "downloader",
+    "extractor",
+    "utility"
+  ],
+  "scripts": {
+    "tauri": "tauri",
+    "build": "npx esbuild src/main.js --bundle --outfile=src/bundle.js --minify",
+    "dev": "npx esbuild src/main.js --bundle --outfile=src/bundle.js --watch"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "esbuild": "^0.28.1"
+  },
+  "dependencies": {
+    "@tauri-apps/plugin-dialog": "^2.7.1",
+    "@tauri-apps/plugin-shell": "^2.3.5",
+    "@tauri-apps/plugin-store": "^2.4.3",
+    "7zip-bin": "^5.2.0",
+    "jimp": "^1.6.1"
+  }
+}

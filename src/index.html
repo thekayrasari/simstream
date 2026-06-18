@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SimStream</title>
+  </head>
+  <body>
+    <main class="container">
+      <h1>SimStream</h1>
+      
+      <div style="text-align: center; margin-bottom: 1.5rem; margin-top: -1rem;">
+        <button id="open-flightsim-btn" style="background: #e11d48; padding: 0.5rem 1rem; font-size: 0.85rem;">Browse flightsim.to</button>
+      </div>
+
+      <div class="input-group">
+        <label for="url-input">URL, Magnet Link, or Local File</label>
+        <div class="dir-picker-row">
+          <input 
+            id="url-input" 
+            type="text" 
+            placeholder="https://..., magnet:?..., or select a file" 
+            autocomplete="off"
+          />
+          <button id="select-file-btn">Browse File</button>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="password-input">Archive Password (Optional)</label>
+        <input 
+          id="password-input" 
+          type="text" 
+          placeholder="Leave blank if none" 
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="input-group" style="flex-direction: row; align-items: center; justify-content: center; gap: 0.5rem; margin-top: -0.5rem; margin-bottom: 1.5rem;">
+        <input type="checkbox" id="delete-archive-cb" checked />
+        <label for="delete-archive-cb" style="margin-bottom: 0;">Auto-delete archive after extraction</label>
+      </div>
+
+      <div class="input-group">
+        <label for="dir-display">Extraction Directory</label>
+        <div class="dir-picker-row" style="margin-bottom: 5px;">
+          <select id="pinned-dirs">
+            <option value="" disabled selected>-- Pinned Folders --</option>
+          </select>
+          <button id="pin-dir-btn">Pin Current</button>
+        </div>
+        <div class="dir-picker-row">
+          <input 
+            id="dir-display" 
+            type="text" 
+            placeholder="Select a folder..." 
+          />
+          <button id="select-dir-btn">Browse</button>
+        </div>
+      </div>
+
+      <button id="start-btn">Download & Extract</button>
+
+      <div class="status-container">
+        <div id="status-text">Ready</div>
+        <div id="progress-bar-container" class="hidden">
+          <div id="progress-bar"></div>
+        </div>
+        <div id="terminal-output"></div>
+      </div>
+    </main>
+    <script type="module" src="/bundle.js"></script>
+  </body>
+</html>
