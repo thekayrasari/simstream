@@ -2,12 +2,12 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Build](https://img.shields.io/badge/build-passing-brightgreen)
-![Tauri](https://img.shields.io/badge/tauri-v2-orange)
+![Electron](https://img.shields.io/badge/electron-v31-blue)
 
-SimStream is a fast and native utility application built with Tauri to download and seamlessly extract archives locally. It supports direct URLs, magnet links, and local files.
+SimStream is a fast utility application built with Electron to download and seamlessly extract archives locally. It supports direct URLs, magnet links, and local files.
 
 ## Features
-- **Native Performance**: Built on Rust and Tauri for near-instant launch times and minimal resource usage.
+- **Native Performance**: Built on Electron for reliable cross-platform performance.
 - **Universal Downloads**: Supports direct HTTP links and magnet links.
 - **Archive Extraction**: Seamlessly extracts `.zip`, `.rar`, `.7z` and more.
 - **Pinned Folders**: Save your most used extraction directories.
@@ -15,8 +15,6 @@ SimStream is a fast and native utility application built with Tauri to download 
 ## Prerequisites
 To build and develop SimStream, you will need:
 - [Node.js](https://nodejs.org/) (v16+)
-- [Rust](https://www.rust-lang.org/) (Latest stable)
-- Build tools (Visual Studio C++ Build tools on Windows, Xcode on macOS)
 
 ## Installation & Development
 
@@ -33,12 +31,12 @@ To build and develop SimStream, you will need:
 
 3. **Run in development mode:**
    ```bash
-   npm run tauri dev
+   npm start
    ```
 
 4. **Build for production:**
    ```bash
-   npm run tauri build
+   npm run dist
    ```
 
 ## Contributing

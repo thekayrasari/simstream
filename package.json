@@ -1,36 +1,73 @@
 {
   "name": "simstream",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "SimStream - A powerful archive downloader and extractor",
   "author": "Theka",
   "license": "MIT",
   "private": true,
-  "type": "module",
+  "main": "electron/main.js",
   "repository": {
     "type": "git",
     "url": "https://github.com/theka/simstream.git"
   },
   "keywords": [
-    "tauri",
+    "electron",
     "archive",
     "downloader",
     "extractor",
     "utility"
   ],
   "scripts": {
-    "tauri": "tauri",
-    "build": "npx esbuild src/main.js --bundle --outfile=src/bundle.js --minify",
-    "dev": "npx esbuild src/main.js --bundle --outfile=src/bundle.js --watch"
+    "start": "npm run build && electron .",
+    "build:css": "npx tailwindcss -i ./src/styles.css -o ./src/tailwind.css --minify",
+    "build:js": "npx esbuild src/main.jsx --bundle --outfile=src/bundle.js --minify --loader:.js=jsx",
+    "build": "npm run build:css && npm run build:js",
+    "dev:css": "npx tailwindcss -i ./src/styles.css -o ./src/tailwind.css --watch",
+    "dev:js": "npx esbuild src/main.jsx --bundle --outfile=src/bundle.js --watch --loader:.js=jsx",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.simstream.app",
+    "productName": "SimStream",
+    "icon": "logo.png",
+    "win": {
+      "icon": "logo.png"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "electron/**/*",
+      "package.json",
+      "logo.png"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ]
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2",
-    "esbuild": "^0.28.1"
+    "@tailwindcss/cli": "^4.3.2",
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "esbuild": "^0.28.1",
+    "tailwindcss": "^4.3.2"
   },
   "dependencies": {
-    "@tauri-apps/plugin-dialog": "^2.7.1",
-    "@tauri-apps/plugin-shell": "^2.3.5",
-    "@tauri-apps/plugin-store": "^2.4.3",
-    "7zip-bin": "^5.2.0",
-    "jimp": "^1.6.1"
+    "electron-store": "^8.2.0",
+    "lucide-react": "^1.22.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "allowScripts": {
+    "electron@31.7.7": true,
+    "esbuild@0.28.1": true
   }
 }
